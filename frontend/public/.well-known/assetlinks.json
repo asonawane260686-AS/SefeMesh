@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.safehelp.app",
+      "sha256_cert_fingerprints": [
+        "90:D6:55:4A:32:DD:80:20:2E:19:C8:B7:86:75:6E:ED:1E:C0:91:DE:4F:DD:63:4F:C9:F5:33:23:12:9E:10:16"
+      ]
+    }
+  }
+]

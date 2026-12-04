@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+frontend/dist/
+dashboard/dist/
+
+# Backend build output
+backend/dist/
+backend/build/
+
+# Environment files
+.env
+.env.*
+!.env.example
+.agents/
+.agents
+
+# Android / Gradle generated files
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+
+# Android generated APK/AAB files
+android/*.apk
+android/*.aab
+
+# Android signing keys / secrets
+android/*.keystore
+android/*.jks
+
+# IDE / OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Project Docs
+implementation_plan.md
+.supabase_schema.sql
