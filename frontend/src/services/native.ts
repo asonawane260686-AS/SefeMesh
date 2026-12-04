@@ -145,7 +145,7 @@ function isAndroid(): boolean {
 
 export async function requestBluetoothPermissions(): Promise<boolean> {
   return new Promise((resolve) => {
-    if (!isAndroid()) {
+    if (!isAndroid() || !getNativeBridge()) {
       return resolve(false);
     }
     const timer = setTimeout(() => {
@@ -170,7 +170,7 @@ export function areBluetoothPermissionsGranted(): boolean | null {
 
 export async function requestSmsPermissions(): Promise<boolean> {
   return new Promise((resolve) => {
-    if (!isAndroid()) {
+    if (!isAndroid() || !getNativeBridge()) {
       return resolve(false);
     }
     const timer = setTimeout(() => {
@@ -195,7 +195,7 @@ export function areSmsPermissionsGranted(): boolean | null {
 
 export async function pickNativeContact(): Promise<{name: string, phone: string} | null> {
   return new Promise((resolve) => {
-    if (!isAndroid()) {
+    if (!isAndroid() || !getNativeBridge()) {
       return resolve(null);
     }
     const timer = setTimeout(() => resolve(null), 5000);
@@ -214,7 +214,7 @@ export async function pickNativeContact(): Promise<{name: string, phone: string}
 
 export async function syncEmergencyContactsToNative(contacts: {name: string, phone: string}[]): Promise<void> {
   return new Promise((resolve) => {
-    if (!isAndroid()) return resolve();
+    if (!isAndroid() || !getNativeBridge()) return resolve();
     const contactsJson = encodeURIComponent(JSON.stringify(contacts));
     try {
       window.location.href = `intent://sync_contacts?contacts=${contactsJson}#Intent;scheme=safehelp;package=com.safehelp.app;end`;
@@ -324,7 +324,7 @@ export async function sendEmergencySms(
 ): Promise<SmsSendResult> {
   const bridge = getNativeBridge();
 
-  if (!isAndroid() && !bridge) {
+  if (!bridge) {
     return { status: 'FAILED', error: 'NATIVE_SMS_UNAVAILABLE' };
   }
 
@@ -476,8 +476,8 @@ export async function sendEmergencySms(
 
 export async function startEmergencyBeacon(): Promise<BleResult> {
   return new Promise((resolve) => {
-    if (!isAndroid()) {
-      return resolve({ success: false, running: false, error: 'NOT_ON_ANDROID' });
+    if (!isAndroid() || !getNativeBridge()) {
+      return resolve({ success: false, running: false, error: 'NOT_ON_NATIVE_APP' });
     }
     const timer = setTimeout(() => resolve({ success: false, running: false, error: 'TIMEOUT' }), 3000);
     bleActionResolvers.push((res) => {
@@ -495,7 +495,7 @@ export async function startEmergencyBeacon(): Promise<BleResult> {
 
 export async function stopEmergencyBeacon(): Promise<BleResult> {
   return new Promise((resolve) => {
-    if (!isAndroid()) {
+    if (!isAndroid() || !getNativeBridge()) {
       return resolve({ success: true, running: false });
     }
     const timer = setTimeout(() => resolve({ success: true, running: false }), 2000);
@@ -514,8 +514,8 @@ export async function stopEmergencyBeacon(): Promise<BleResult> {
 
 export async function startGuardianScanner(): Promise<BleResult> {
   return new Promise((resolve) => {
-    if (!isAndroid()) {
-      return resolve({ success: false, running: false, error: 'NOT_ON_ANDROID' });
+    if (!isAndroid() || !getNativeBridge()) {
+      return resolve({ success: false, running: false, error: 'NOT_ON_NATIVE_APP' });
     }
     const timer = setTimeout(() => resolve({ success: false, running: false, error: 'TIMEOUT' }), 3000);
     bleActionResolvers.push((res) => {
@@ -533,7 +533,7 @@ export async function startGuardianScanner(): Promise<BleResult> {
 
 export async function stopGuardianScanner(): Promise<BleResult> {
   return new Promise((resolve) => {
-    if (!isAndroid()) {
+    if (!isAndroid() || !getNativeBridge()) {
       return resolve({ success: true, running: false });
     }
     const timer = setTimeout(() => resolve({ success: true, running: false }), 2000);
@@ -576,11 +576,6 @@ export async function startEmergencyCall(phoneNumber: string = '8600158868', del
   cancelEmergencyCall();
 
   return new Promise((resolve) => {
-    if (!isAndroid() && !bridge) {
-      window.location.href = `tel:${cleanPhone}`;
-      return resolve();
-    }
-
     if (bridge && typeof bridge.makeEmergencyCall === 'function') {
       scheduledCallTimeout = setTimeout(() => {
         try {
@@ -611,12 +606,14 @@ export async function startEmergencyCall(phoneNumber: string = '8600158868', del
       return;
     }
 
+    // Browser / PWA fallback: dial directly via tel: without redirecting to Play Store
+    if (delayMs <= 0) {
+      window.location.href = `tel:${cleanPhone}`;
+      return resolve();
+    }
+
     scheduledCallTimeout = setTimeout(() => {
-      try {
-        window.location.href = `intent://call?number=${encodeURIComponent(cleanPhone)}&delay=0#Intent;scheme=safehelp;package=com.safehelp.app;end`;
-      } catch {
-        window.location.href = `tel:${cleanPhone}`;
-      }
+      window.location.href = `tel:${cleanPhone}`;
       scheduledCallTimeout = null;
       resolve();
     }, delayMs);
@@ -629,7 +626,7 @@ export function startSiren() {
     bridge.startSiren();
     return;
   }
-  if (!isAndroid()) return;
+  if (!isAndroid() || !bridge) return;
   try {
     window.location.href = "intent://siren_start#Intent;scheme=safehelp;package=com.safehelp.app;end";
   } catch (e) {
@@ -643,7 +640,7 @@ export function stopSiren() {
     bridge.stopSiren();
     return;
   }
-  if (!isAndroid()) return;
+  if (!isAndroid() || !bridge) return;
   try {
     window.location.href = "intent://siren_stop#Intent;scheme=safehelp;package=com.safehelp.app;end";
   } catch (e) {

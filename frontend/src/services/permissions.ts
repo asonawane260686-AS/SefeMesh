@@ -238,7 +238,8 @@ export async function checkBluetoothPermission(): Promise<PermissionStatus> {
  * Request Bluetooth Permission
  */
 export async function requestBluetoothPermission(): Promise<PermissionStatus> {
-  if (window.location.protocol.startsWith('http')) {
+  const bridge = typeof window !== 'undefined' ? ((window as any).AndroidSafeMesh || (window as any).Android) : null;
+  if (bridge && window.location.protocol.startsWith('http')) {
     try {
       window.location.href =
         'intent://bluetooth#Intent;scheme=safehelp;package=com.safehelp.app;end';
@@ -312,7 +313,7 @@ export async function requestSmsPermission(): Promise<PermissionStatus> {
     }
   }
 
-  if (window.location.protocol.startsWith('http')) {
+  if (bridge && window.location.protocol.startsWith('http')) {
     try {
       window.location.href = 'intent://sms#Intent;scheme=safehelp;package=com.safehelp.app;end';
     } catch {}
@@ -348,7 +349,7 @@ export async function requestBackgroundLocationPermission(): Promise<PermissionS
   const bridge = typeof window !== 'undefined' ? ((window as any).AndroidSafeMesh || (window as any).Android) : null;
   if (bridge && typeof bridge.requestBackgroundLocationPermission === 'function') {
     bridge.requestBackgroundLocationPermission();
-  } else if (window.location.protocol.startsWith('http')) {
+  } else if (bridge && window.location.protocol.startsWith('http')) {
     try {
       window.location.href = 'intent://background_location#Intent;scheme=safehelp;package=com.safehelp.app;end';
     } catch {}
@@ -370,7 +371,8 @@ export async function checkBatteryOptimizationPermission(): Promise<PermissionSt
 }
 
 export async function requestBatteryOptimizationPermission(): Promise<PermissionStatus> {
-  if (window.location.protocol.startsWith('http')) {
+  const bridge = typeof window !== 'undefined' ? ((window as any).AndroidSafeMesh || (window as any).Android) : null;
+  if (bridge && window.location.protocol.startsWith('http')) {
     try {
       window.location.href = 'intent://battery_optimization#Intent;scheme=safehelp;package=com.safehelp.app;end';
     } catch {}
