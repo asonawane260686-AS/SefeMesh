@@ -1,6 +1,6 @@
 {
   "packageId": "com.safehelp.app",
-  "host": "safety-mesh.vercel.app",
+  "host": "sefe-mesh.vercel.app",
   "name": "SafetyMesh",
   "launcherName": "SafetyMesh",
   "display": "standalone",
@@ -13,8 +13,8 @@
   "backgroundColor": "#F9FAFB",
   "enableNotifications": true,
   "startUrl": "/",
-  "iconUrl": "https://safety-mesh.vercel.app/icon-512.png",
-  "maskableIconUrl": "https://safety-mesh.vercel.app/icon-512.png",
+  "iconUrl": "https://sefe-mesh.vercel.app/icon-512.png",
+  "maskableIconUrl": "https://sefe-mesh.vercel.app/icon-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "D:\\anshul\\Projects\\MUJ\\main\\safehelp\\android\\android.keystore",
@@ -24,7 +24,7 @@
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://safety-mesh.vercel.app/manifest.json",
+  "webManifestUrl": "https://sefe-mesh.vercel.app/manifest.json",
   "fallbackType": "customtabs",
   "features": {
     "locationDelegation": {
@@ -37,7 +37,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://safety-mesh.vercel.app/",
+  "fullScopeUrl": "https://sefe-mesh.vercel.app/",
   "minSdkVersion": 21,
   "orientation": "portrait",
   "fingerprints": [],
