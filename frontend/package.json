@@ -2,6 +2,7 @@
   "name": "safetymesh-frontend",
   "private": true,
   "version": "4.0.0",
+  "author": "Atharva Sonawane",
   "type": "module",
   "scripts": {
     "dev": "vite",

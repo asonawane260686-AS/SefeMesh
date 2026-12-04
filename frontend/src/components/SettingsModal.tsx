@@ -464,7 +464,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <span className="about-title">SafetyMesh Core v4.0.0</span>
               </div>
               <p className="about-desc">
-                SafetyMesh is a distributed, privacy-first personal safety network engineered with zero-knowledge encryption and offline peer mesh failover.
+                SafetyMesh is a distributed, privacy-first personal safety network engineered with zero-knowledge encryption, AI-guided safe routing, and offline peer mesh failover.
+              </p>
+              <p className="about-desc" style={{ marginTop: '6px', opacity: 0.85, fontSize: '0.78rem' }}>
+                Maintained by Atharva Sonawane
               </p>
             </div>
           </div>

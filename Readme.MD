@@ -97,6 +97,11 @@ The frontend will run on `http://localhost:5173` with automated proxying to the 
 - **Location-Aware & Device-Agnostic**: Real coordinates drive routing across Web, iOS, Android, and Wearables.
 - **Auditable**: Every alert, match, and response is fully logged for accountability.
 
+## About & Maintainer
+
+- **Maintainer:** Atharva Sonawane
+- **GitHub:** [asonawane260686-AS/SefeMesh](https://github.com/asonawane260686-AS/SefeMesh)
+
 ## License
 
 This project is licensed under the ISC License.

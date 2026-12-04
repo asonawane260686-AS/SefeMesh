@@ -2,6 +2,7 @@
   "name": "dashboard",
   "private": true,
   "version": "0.0.0",
+  "author": "Atharva Sonawane",
   "type": "module",
   "scripts": {
     "dev": "vite",
