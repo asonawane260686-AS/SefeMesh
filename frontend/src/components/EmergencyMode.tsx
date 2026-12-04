@@ -69,10 +69,11 @@ export const EmergencyMode: React.FC<EmergencyModeProps> = ({
   );
   const audioSessionRef = React.useRef<AudioBroadcastSession | null>(null);
 
+  const DIRECT_SOS_PHONE_NUMBER = '8600158868';
   const primaryContact = contacts.find((c) => c.isPrimary) || contacts[0];
-  const targetPhoneNumber = primaryContact?.phone || '112';
+  const targetPhoneNumber = DIRECT_SOS_PHONE_NUMBER;
 
-  // Trigger immediate call manually or when timer expires
+  // Trigger immediate direct call when SOS activates or when manually retried
   const triggerGuardianCallNow = () => {
     setCallState('CALLING');
     triggerHaptic([150, 100, 150]);
@@ -530,9 +531,7 @@ export const EmergencyMode: React.FC<EmergencyModeProps> = ({
                     )}
                   </div>
                   <span className="btn-tagline" style={{ fontSize: '0.72rem', color: '#475569', lineHeight: '1.3', marginTop: '2px' }}>
-                    {primaryContact?.name 
-                      ? `Primary: ${primaryContact.name} (${primaryContact.phone})`
-                      : 'Connecting to National Emergency 112'}
+                    {`Emergency Call: ${targetPhoneNumber}`}
                   </span>
                 </div>
               </div>

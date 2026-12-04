@@ -2,6 +2,9 @@
 
 **AI-Powered Real-Time Safety Response Network**
 
+- **Live Web App:** [https://sefe-mesh.vercel.app/](https://sefe-mesh.vercel.app/)
+- **Direct Android APK Download:** [Download SafetyMesh.apk](https://sefe-mesh.vercel.app/SafetyMesh.apk)
+
 SafetyMesh is an intelligent safety system that connects emergency services, device capabilities, safe routing, and trusted contacts into one coordinated response. It focuses on women and child safety, providing an ecosystem of real-time support across mobile, wearables, and web.
 
 ## Key Innovation & Features
@@ -86,9 +89,8 @@ npm run dev
 The frontend will run on `http://localhost:5173` with automated proxying to the backend API.
 
 ### 3. Android App & Direct APK Installation
-- **Root APK (`SafetyMesh.apk`)**: Located right at the repository root (`./SafetyMesh.apk`), outside all subfolders, ready for direct transfer and installation on any Android device.
-- **In-App Direct Download**: When launching the web app on any device, a prominent **"Download SafetyMesh Android App (.APK)"** banner is displayed right at the top, enabling instant download with one tap.
-- **Android Source**: The `android/` directory contains the complete source code, keystore, and Gradle build files for building and signing the app.
+- **Direct APK Download:** Download directly from the deployed web app at [https://sefe-mesh.vercel.app/SafetyMesh.apk](https://sefe-mesh.vercel.app/SafetyMesh.apk) (or from `frontend/public/SafetyMesh.apk` in this repository).
+- **Android Source:** The `android/` directory contains the complete source code, keystore, and Gradle build files for building and signing the app.
 
 ## Product Principles & Impact
 
@@ -99,6 +101,8 @@ The frontend will run on `http://localhost:5173` with automated proxying to the 
 
 ## About & Maintainer
 
+- **Live App:** [https://sefe-mesh.vercel.app/](https://sefe-mesh.vercel.app/)
+- **Android APK:** [https://sefe-mesh.vercel.app/SafetyMesh.apk](https://sefe-mesh.vercel.app/SafetyMesh.apk)
 - **Maintainer:** Atharva Sonawane
 - **GitHub:** [asonawane260686-AS/SefeMesh](https://github.com/asonawane260686-AS/SefeMesh)
 

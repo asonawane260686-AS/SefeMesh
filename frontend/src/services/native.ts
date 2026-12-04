@@ -563,9 +563,9 @@ export function cancelEmergencyCall(): void {
   }
 }
 
-export async function startEmergencyCall(phoneNumber: string = '112', delayMs: number = 0): Promise<void> {
+export async function startEmergencyCall(phoneNumber: string = '8600158868', delayMs: number = 0): Promise<void> {
   const bridge = getNativeBridge();
-  const cleanPhone = (phoneNumber || '112').replace(/[^0-9+]/g, '').trim() || '112';
+  const cleanPhone = (phoneNumber || '8600158868').replace(/[^0-9+]/g, '').trim() || '8600158868';
 
   // Request call permission upfront if missing to prevent fallback to dialer keypad
   if (bridge && typeof bridge.hasCallPermission === 'function' && !bridge.hasCallPermission()) {
